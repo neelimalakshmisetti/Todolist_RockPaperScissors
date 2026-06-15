@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To Do List</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: lightpink;
+        }
+
+        h1{
+            color: blueviolet
+            ;
+        }
+
+        input{
+            padding: 8px;
+            width: 250px;
+        }
+
+        button{
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        ul{
+            list-style: none;
+            padding: 0;
+        }
+
+        li{
+            width: 300px;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .delete-btn{
+            margin-left: 20px;   /* gap between task and button */
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 3px;
+        }
+        .nav{
+            background-color:orange;
+            ;
+            color: white;
+            padding: 10px;
+        }
+        .in{
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+ <div class="nav">
+    <h1>To Do List</h1>
+</div>
+<div class="in">
+    <input type="text" id="task" placeholder="Enter task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="list"></ul>
+</div>
+    <script>
+
+        function addTask(){
+
+            let task = document.getElementById("task").value;
+
+            if(task == ""){
+                alert("Enter a task");
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.innerHTML = task;
+
+            let btn = document.createElement("button");
+            btn.innerHTML = "Delete";
+            btn.className = "delete-btn";
+
+            btn.onclick = function(){
+                removeTask(li);
+            };
+
+            li.appendChild(btn);
+
+            document.getElementById("list").appendChild(li);
+
+            document.getElementById("task").value = "";
+        }
+
+        function removeTask(item){
+            item.remove();
+        }
+
+    </script>
+
+</body>
+</html>
